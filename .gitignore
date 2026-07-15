@@ -1,0 +1,6 @@
+.DS_Store
+*.tar
+*.tar.gz
+*.keytab
+secrets/
+state/

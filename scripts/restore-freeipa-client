@@ -1,0 +1,21 @@
+#!/bin/sh
+set -eu
+
+state_dir=${NETBOOT_STATE_DIR:-/run/netboot-state}
+bundle="${state_dir}/freeipa/client.tar"
+
+test -s "${bundle}"
+
+for file in \
+    etc/ipa/default.conf \
+    etc/ipa/ca.crt \
+    etc/krb5.conf \
+    etc/krb5.keytab \
+    etc/sssd/sssd.conf \
+    etc/nsswitch.conf; do
+    tar -tzf "${bundle}" | grep -Fxq "${file}"
+done
+
+tar -xzf "${bundle}" -C / --no-same-owner --no-same-permissions
+chmod 0600 /etc/krb5.keytab /etc/sssd/sssd.conf
+chmod 0644 /etc/ipa/default.conf /etc/ipa/ca.crt /etc/krb5.conf /etc/nsswitch.conf

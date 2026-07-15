@@ -1,0 +1,14 @@
+[Unit]
+Description=Restore persistent FreeIPA client state
+Wants=network-online.target
+After=network-online.target systemd-resolved.service
+Before=sssd.service autofs.service rpc-gssd.service netboot-platform-home.service kubelet.service
+
+[Service]
+Type=oneshot
+EnvironmentFile=-/etc/default/netboot-freeipa
+ExecStart=/usr/local/sbin/restore-freeipa-client
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

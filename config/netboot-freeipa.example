@@ -1,0 +1,2 @@
+# Override only when the per-node state mount is not /run/netboot-state.
+# NETBOOT_STATE_DIR=/run/netboot-state

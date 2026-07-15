@@ -1,0 +1,19 @@
+#!/bin/sh
+set -eu
+
+source=${NETBOOT_HOME_SOURCE:-/home}
+target=${NETBOOT_PLATFORM_HOME:-/tank/hpc101/home}
+
+case "${source}:${target}" in
+    /*:/*) ;;
+    *)
+        echo "home source and platform path must be absolute" >&2
+        exit 1
+        ;;
+esac
+
+mkdir -p "${target}"
+if ! findmnt -rn -M "${target}" >/dev/null; then
+    mount --rbind "${source}" "${target}"
+    mount --make-rshared "${target}"
+fi
